@@ -8,13 +8,13 @@ import { initModels } from './src/models/index.js';
 import { bootstrapDb } from './src/db/bootstrap.js';
 import cors from 'cors';
 
-app.use(cors());
 
 initModels();
 await bootstrapDb();
 await sequelize.query('PRAGMA foreign_keys = ON;');
 
 const app = express();
+app.use(cors());
 
 const allowedOrigins = [
      process.env.ALLOWED_ORIGINS ||
